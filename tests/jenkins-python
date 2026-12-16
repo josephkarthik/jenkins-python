@@ -1,0 +1,58 @@
+pipeline{
+    agent any
+    environment{
+        VENV_PATH = '.venv'
+        PYTHONPATH = '.'
+    }
+    stages{
+        stage('Clone the code'){
+            steps{
+                git 'https://github.com/josephkarthik/Jenkins-Python-Pipeline-demo.git'
+            }
+        }
+        
+        stage('Check Python'){
+            steps{
+                sh '''
+                  python3 --version
+                  which python3
+                '''
+               
+            }
+        }
+        stage('Setup Virtual Environment'){
+            steps{
+                sh '''
+                python3 -m venv ${VENV_PATH}
+                . ${VENV_PATH}/bin/activate
+                    pip install --upgrade pip
+                    pip install -r requirements.txt
+                '''
+            }
+        }
+        stage('Review code'){
+            steps{
+                 sh '''
+                    . ${VENV_PATH}/bin/activate
+                    flake8 app.py tests/
+                '''
+            }
+        }
+        
+        stage('Test the code'){
+            steps{
+                sh '''
+                    . ${VENV_PATH}/bin/activate
+                    pytest tests --junitxml=reports/test-results.xml --cov=app --cov-report=xml
+                '''
+            }
+        }
+        
+          stage('Archive Reports') {
+            steps {
+                junit 'reports/test-results.xml'
+                archiveArtifacts artifacts: '**/coverage.xml', allowEmptyArchive: true
+            }
+          }
+        }
+    }
