@@ -9,7 +9,7 @@ pipeline{
     stages{
         stage('Clone the code'){
             steps{
-                git 'https://github.com/josephkarthik/jenkins-python.git'
+                git branch: 'main', url: 'https://github.com/josephkarthik/jenkins-python.git'
             }
         }
         
