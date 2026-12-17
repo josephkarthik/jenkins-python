@@ -1,5 +1,7 @@
 pipeline{
-    agent any
+    agent {
+    label 'linux-agent'
+   }
     environment{
         VENV_PATH = '.venv'
         PYTHONPATH = '.'
@@ -7,7 +9,7 @@ pipeline{
     stages{
         stage('Clone the code'){
             steps{
-                git 'https://github.com/josephkarthik/Jenkins-Python-Pipeline-demo.git'
+                git branch: 'main', url: 'https://github.com/josephkarthik/jenkins-python.git'
             }
         }
         
