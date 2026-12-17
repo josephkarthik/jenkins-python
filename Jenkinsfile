@@ -58,17 +58,11 @@ pipeline {
 
             mkdir -p reports
 
-            echo "Checking test files..."
-            find tests -type f -name "*.py"
-
-            echo "Running pytest..."
-
-            pytest -v tests/test_api.py \
+            pytest -v tests/ \
                 --junitxml=reports/test-results.xml
         '''
     }
 }
-
         stage('Archive Reports') {
             steps {
                 junit 'reports/test-results.xml'
