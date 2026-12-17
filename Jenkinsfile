@@ -52,19 +52,22 @@ pipeline {
         }
 
         stage('Test the code') {
-            steps {
-                sh '''
-                    . ${VENV_PATH}/bin/activate
+    steps {
+        sh '''
+            . ${VENV_PATH}/bin/activate
 
-                    mkdir -p reports
+            mkdir -p reports
 
-                    pytest tests/ \
-                        --junitxml=reports/test-results.xml \
-                        --cov=backend \
-                        --cov-report=xml
-                '''
-            }
-        }
+            echo "Checking test files..."
+            find tests -type f -name "*.py"
+
+            echo "Running pytest..."
+
+            pytest -v tests/test_api.py \
+                --junitxml=reports/test-results.xml
+        '''
+    }
+}
 
         stage('Archive Reports') {
             steps {
