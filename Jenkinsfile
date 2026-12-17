@@ -36,7 +36,7 @@ pipeline{
             steps{
                  sh '''
                     . ${VENV_PATH}/bin/activate
-                    flake8 app.py tests/
+                    flake8 flake8 backend/ tests/
                 '''
             }
         }
@@ -45,6 +45,7 @@ pipeline{
             steps{
                 sh '''
                     . ${VENV_PATH}/bin/activate
+                    mkdir -p reports
                     pytest tests --junitxml=reports/test-results.xml --cov=app --cov-report=xml
                 '''
             }
